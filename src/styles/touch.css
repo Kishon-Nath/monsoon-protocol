@@ -1,0 +1,302 @@
+.touch-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  touch-action: none;
+}
+
+.touch-zone-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.touch-zone-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* Dynamic virtual joystick (116px ring / 48px nub) */
+.touch-joy-ring {
+  position: absolute;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, 0.36);
+  background: rgba(8, 22, 32, 0.32);
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+.touch-joy-ring.sprint {
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(34, 229, 255, 0.55);
+}
+
+.touch-joy-nub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(34, 229, 255, 0.65);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+/* Floating ergonomic glass buttons */
+.touch-btn {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 50%;
+  border: 1.5px solid rgba(180, 232, 245, 0.42);
+  background: rgba(8, 24, 34, 0.58);
+  color: #eef8fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.touch-btn svg {
+  width: 54%;
+  height: 54%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.touch-btn.active {
+  background: rgba(34, 229, 255, 0.42);
+  border-color: var(--cyan);
+  box-shadow: 0 0 16px rgba(34, 229, 255, 0.45);
+}
+
+/* Right thumb arc layout */
+.touch-fire {
+  width: 74px;
+  height: 74px;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  background: rgba(235, 68, 52, 0.55);
+  border-color: rgba(255, 196, 180, 0.72);
+}
+
+.touch-ads {
+  width: 52px;
+  height: 52px;
+  right: max(106px, calc(env(safe-area-inset-right) + 88px));
+  bottom: max(56px, calc(env(safe-area-inset-bottom) + 34px));
+}
+
+.touch-jump {
+  width: 48px;
+  height: 48px;
+  right: max(24px, calc(env(safe-area-inset-right) + 6px));
+  bottom: max(112px, calc(env(safe-area-inset-bottom) + 90px));
+}
+
+.touch-crouch {
+  width: 48px;
+  height: 48px;
+  right: max(108px, calc(env(safe-area-inset-right) + 90px));
+  bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+.touch-reload {
+  width: 48px;
+  height: 48px;
+  right: max(84px, calc(env(safe-area-inset-right) + 66px));
+  bottom: max(116px, calc(env(safe-area-inset-bottom) + 94px));
+}
+
+/* Outer edge tactical buttons */
+.touch-pause {
+  width: 40px;
+  height: 40px;
+  right: max(12px, env(safe-area-inset-right));
+  top: max(12px, env(safe-area-inset-top));
+}
+
+.touch-bino {
+  width: 46px;
+  height: 46px;
+  right: max(62px, calc(env(safe-area-inset-right) + 50px));
+  top: max(12px, env(safe-area-inset-top));
+}
+
+.touch-heal {
+  width: 46px;
+  height: 46px;
+  left: max(14px, env(safe-area-inset-left));
+  bottom: max(138px, calc(env(safe-area-inset-bottom) + 124px));
+  color: var(--emerald);
+}
+
+.touch-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--emerald);
+  color: #042113;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bottom-center compact weapon pills */
+.touch-weapon-pills {
+  position: absolute;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.touch-pill {
+  padding: 7px 13px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 232, 245, 0.35);
+  background: rgba(8, 24, 34, 0.65);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.touch-pill.active {
+  background: var(--cyan);
+  color: #05202b;
+  border-color: var(--cyan);
+}
+
+/* Contextual EXTRACT / TAKEDOWN / RESUPPLY hold button */
+.touch-context-btn {
+  position: absolute;
+  left: 50%;
+  bottom: max(68px, calc(env(safe-area-inset-bottom) + 56px));
+  transform: translateX(-50%);
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(6, 26, 36, 0.82);
+  color: var(--cyan);
+  pointer-events: auto;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ctx-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ctx-ring-bg {
+  fill: none;
+  stroke: rgba(34, 229, 255, 0.25);
+  stroke-width: 4;
+}
+
+.ctx-ring-fg {
+  fill: none;
+  stroke: var(--emerald);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 176;
+  stroke-dashoffset: 176;
+}
+
+.ctx-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  line-height: 1.15;
+  padding: 0 8px;
+}
+
+/* Portrait Orientation Helper Banner (dismissible, portrait remains 100% playable) */
+.portrait-banner {
+  position: fixed;
+  top: max(68px, calc(env(safe-area-inset-top) + 58px));
+  left: 10px;
+  right: 10px;
+  z-index: 60;
+  background: rgba(8, 24, 36, 0.97);
+  border: 1px solid var(--amber);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: auto;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58);
+}
+
+.portrait-banner-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.portrait-banner button {
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--amber);
+  color: #1f1404;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Narrow Portrait: keep weapon pills bottom-left clear of right thumb crouch/ADS arc */
+@media (max-width: 520px) {
+  .touch-weapon-pills {
+    left: max(12px, env(safe-area-inset-left));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    transform: none;
+  }
+  .touch-pill {
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+}
